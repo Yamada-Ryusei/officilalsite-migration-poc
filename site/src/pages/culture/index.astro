@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import ClosingCard from '../../components/ClosingCard.astro';
+---
+<BaseLayout title="カルチャー | クラウドセントリック株式会社" description="クラウドセントリック株式会社のカルチャー">
+  <article>
+    <section class="l-primaryTemplate__section">
+      <PageTitle caption="CULTURE" title="カルチャー" />
+    </section>
+
+    <section class="l-primaryTemplate__section">
+      <div class="l-cultureAboutLayout">
+        <div class="l-cultureAboutLayout__image js-fade fade-left">
+          <img src="/images/culture/img_culture_about.png" alt="「やってみる」を、何よりも称賛する。" />
+        </div>
+        <div class="l-cultureAboutLayout__content js-fade fade-right">
+          <h2 class="l-cultureAboutLayout__title">「やってみる」を、<br />何よりも称賛する。</h2>
+          <div class="l-cultureAboutLayout__description">
+            クラウドセントリックには、技術への純粋な好奇心に満ち溢れたエンジニアが集まっています。失敗を恐れず新しい技術を使い倒し、その知見を全員で共有し合う。そんな技術者としての「ワクワク」を原動力に、日本のクラウドの未来を最前線で切り拓いていく集団です。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 社員インタビュー（PoC: 個別インタビューページは未移行のためリンク先は仮） -->
+    <section class="l-primaryTemplate__section p-cultureInterviewSection">
+      <div class="p-cultureInterviewSection__bgOverlay">
+        <img src="/images/culture/bg_interview.png" alt="" />
+      </div>
+      <div class="p-cultureInterviewSection__container js-fade fade-left">
+        <div class="p-cultureInterviewSection__header">
+          <div class="p-cultureInterviewSection__title"><h2 class="c-sectionTitle is-light">社員インタビュー</h2></div>
+          <p class="p-cultureInterviewSection__intro">
+            独自のキャリアを歩むプロフェッショナルたち。それぞれの視点から、クラウドセントリックで働く「本当の楽しさ」を語ってもらいました。
+          </p>
+        </div>
+        <div class="p-cultureInterviewGrid js-stagger-container">
+          <div class="p-cultureInterviewCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureInterviewCard__thumbnail"><img src="/images/culture/img_interview1.png" alt="エンジニア" /></div>
+            <h3 class="p-cultureInterviewCard__title">「成長してほしい」と言われる場所で──三菱電機グループの後ろ盾とスタートアップの機動力で、AWS全冠を駆け抜けたリーダーの1年</h3>
+            <a href="/culture/interview1/">
+              <button class="p-cultureInterviewCard__btn">インタビューを読む<i class="uil uil-angle-right p-cultureInterviewCard__btnIcon"></i></button>
+            </a>
+          </div>
+          <div class="p-cultureInterviewCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureInterviewCard__thumbnail"><img src="/images/culture/img_interview2.png" alt="エンジニア" /></div>
+            <h3 class="p-cultureInterviewCard__title">カメのひと歩きで、クラウドの広い海を泳いでいく──小学校教諭からAWSエンジニアになった、彼女の1年間</h3>
+            <a href="/culture/interview2/">
+              <button class="p-cultureInterviewCard__btn">インタビューを読む<i class="uil uil-angle-right p-cultureInterviewCard__btnIcon"></i></button>
+            </a>
+          </div>
+          <div class="p-cultureInterviewCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureInterviewCard__thumbnail"><img src="/images/culture/img_interview3.png" alt="エンジニア" /></div>
+            <h3 class="p-cultureInterviewCard__title">サッカー少年から営業、そしてAWSエンジニアへの軌跡──努力した分、活躍できる場所がここにはある</h3>
+            <a href="/culture/interview3/">
+              <button class="p-cultureInterviewCard__btn">インタビューを読む<i class="uil uil-angle-right p-cultureInterviewCard__btnIcon"></i></button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-primaryTemplate__section p-cultureOfficeSection">
+      <div class="p-cultureOfficeSection__container js-fade fade-right">
+        <div class="p-cultureOfficeSection__header">
+          <div class="p-cultureOfficeSection__title"><h2 class="c-sectionTitle is-dark">OFFICE</h2></div>
+          <p class="p-cultureOfficeSection__description">
+            WeWork KDX 虎ノ門１丁目を拠点とし、スタートアップのようなスピード感と三菱電機グループの安定感を同時に享受できる環境です。オープンスペースでの他企業との交流や、最新設備が整ったクリエイティブな空間は、単なる「仕事場」ではなく、新しいアイデアが自然と生まれるエンジニアの「遊び場」でもあります。この刺激的な場所から、私たちは日々、日本のクラウドの未来を塗り替える挑戦を続けています。
+          </p>
+        </div>
+        <div class="p-cultureOfficeGrid">
+          <div class="p-cultureOfficeGrid__item"><img src="/images/culture/office1.png" alt="オフィス風景1" /></div>
+          <div class="p-cultureOfficeGrid__item"><img src="/images/culture/office2.png" alt="オフィス風景2" /></div>
+          <div class="p-cultureOfficeGrid__item"><img src="/images/culture/office3.png" alt="オフィス風景3" /></div>
+          <div class="p-cultureOfficeGrid__item"><img src="/images/culture/office4.png" alt="オフィス風景4" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-primaryTemplate__section p-cultureSupportSection">
+      <div class="p-cultureSupportSection__container">
+        <div class="p-cultureSupportSection__intro js-fade fade-left">
+          <div class="p-cultureSupportSection__title"><h2 class="c-sectionTitle">エンジニア支援制度</h2></div>
+          <p class="p-cultureSupportSection__description">
+            私たちが目指す「先鋭的なエンジニア集団」を支えるのは、形だけの福利厚生ではなく、エンジニアが本気で成長したいと願う気持ちに寄り添った支援の仕組みです。「学び、試し、発信する」というサイクルを止めるストレスを徹底的に排除し、個々のポテンシャルを最大限に引き出すための仕掛けを、現場の声を反映しながら常にアップデートし続けています。
+          </p>
+        </div>
+        <div class="p-cultureSupportList js-stagger-container">
+          <div class="p-cultureSupportCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureSupportCard__icon"><img src="/images/culture/support_cert.svg" alt="" /></div>
+            <div class="p-cultureSupportCard__content">
+              <h3 class="p-cultureSupportCard__title">資格取得支援</h3>
+              <p class="p-cultureSupportCard__description">AWS 12冠達成やIPA資格取得を全面的にバックアップ。受験料の負担はもちろん、全冠を目指す仲間との切磋琢磨が日常です。</p>
+            </div>
+          </div>
+          <div class="p-cultureSupportCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureSupportCard__icon"><img src="/images/culture/support_program.svg" alt="" /></div>
+            <div class="p-cultureSupportCard__content">
+              <h3 class="p-cultureSupportCard__title">育成プログラム</h3>
+              <p class="p-cultureSupportCard__description">未経験領域も体系的なカリキュラムでプロへ。アプリ構築からインフラまで、一気通貫で学べる超実践型の内容です。</p>
+            </div>
+          </div>
+          <div class="p-cultureSupportCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureSupportCard__icon"><img src="/images/culture/support_output.svg" alt="" /></div>
+            <div class="p-cultureSupportCard__content">
+              <h3 class="p-cultureSupportCard__title">アウトプット支援制度</h3>
+              <p class="p-cultureSupportCard__description">ブログ執筆やイベント登壇を「アウトプット活動」として推奨。発信することで磨かれる個人のブランド化を、会社が全力で推します。</p>
+            </div>
+          </div>
+          <div class="p-cultureSupportCard js-fade fade-up js-stagger-item">
+            <div class="p-cultureSupportCard__icon"><img src="/images/culture/support_lunch.svg" alt="" /></div>
+            <div class="p-cultureSupportCard__content">
+              <h3 class="p-cultureSupportCard__title">ランチ支援制度</h3>
+              <p class="p-cultureSupportCard__description">チームを超えたナレッジ共有を促すため、ランチ費用を補助。技術の話から趣味の話まで、フラットに語り合える時間を大切にしています。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-primaryTemplate__section p-cultureActivitySection">
+      <div class="p-cultureActivitySection__container js-fade fade-left">
+        <div class="p-cultureActivitySection__header">
+          <div class="p-cultureActivitySection__title"><h2 class="c-sectionTitle">社内活動</h2></div>
+        </div>
+        <div class="p-cultureActivityTopic is-lt">
+          <div class="p-cultureActivityTopic__content js-fade fade-left">
+            <div class="p-cultureActivityTopic__label"><h3>社内LT会・勉強会</h3></div>
+            <p class="p-cultureActivityTopic__description">
+              月2回のLT会は、成果物や検証結果を披露し合うお祭り。AWS Summit、AWS re:Invent、JAWS-UG等への視察派遣など、世界最先端の技術に直接触れる機会も豊富です。教え合い、刺激し合うことで、組織全体の技術密度を常に高く保っています。
+            </p>
+          </div>
+          <div class="p-cultureActivityTopic__images js-fade fade-right">
+            <div class="p-cultureActivityTopic__imgItem"><img src="/images/culture/activity_lt1.png" alt="社内LT会の様子1" /></div>
+            <div class="p-cultureActivityTopic__imgItem"><img src="/images/culture/activity_lt2.png" alt="社内LT会の様子2" /></div>
+          </div>
+        </div>
+
+        <div class="p-cultureActivityTopic is-wakuwaku">
+          <div class="p-cultureActivityTopic__label"><h3>わくわくタイム</h3></div>
+          <div class="p-wakuwakuGrid">
+            <div class="p-wakuwakuGrid__column col-1">
+              <div class="p-wakuwakuCard">
+                <div class="p-wakuwakuCard__image"><img src="/images/culture/wakuwaku_python.png" alt="Python学習" /></div>
+                <div class="p-wakuwakuCard__content">
+                  <h4 class="p-wakuwakuCard__title">Python学習</h4>
+                  <p class="p-wakuwakuCard__description">Pythonに意欲のあるメンバーが集まり、ドローン操作を題材にしたシミュレーション型のプログラミング課題なども活用しながら、体系的に学習。今や実世界との接続も見据えたコーディング力を磨く、真剣な遊びの場となっています。</p>
+                </div>
+              </div>
+              <div class="p-wakuwakuCard">
+                <div class="p-wakuwakuCard__image"><img src="/images/culture/wakuwaku_skill.png" alt="社員スキル管理アプリ" /></div>
+                <div class="p-wakuwakuCard__content">
+                  <h4 class="p-wakuwakuCard__title">社員スキル管理アプリ</h4>
+                  <p class="p-wakuwakuCard__description">全員のAWS資格保持状況やスキルを可視化する自社スキル管理アプリ。仲間の背中を追いかけ、互いに高め合うための「技術の地図」として、社内のモチベーションアップに欠かせないツールです。</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-wakuwakuGrid__column col-2">
+              <div class="p-wakuwakuCard">
+                <div class="p-wakuwakuCard__image"><img src="/images/culture/wakuwaku_iot.png" alt="IoT学習" /></div>
+                <div class="p-wakuwakuCard__content">
+                  <h4 class="p-wakuwakuCard__title">IoT学習</h4>
+                  <p class="p-wakuwakuCard__description">Raspberry Piや各種センサーを使い、アナログな日常をデジタルで便利に変える実験場。ハードとクラウドの境界線を楽しみながら飛び越え、プロトタイプを次々と形にする「やってみる文化」の象徴です。</p>
+                </div>
+              </div>
+              <div class="p-wakuwakuCard">
+                <div class="p-wakuwakuCard__image"><img src="/images/culture/wakuwaku_seat.png" alt="座席・スケジュール管理システム" /></div>
+                <div class="p-wakuwakuCard__content">
+                  <h4 class="p-wakuwakuCard__title">座席・スケジュール管理システム</h4>
+                  <p class="p-wakuwakuCard__description">虎ノ門オフィスの座席予約やメンバーの予定をリアルタイムに一括管理。自分たちが一番のユーザーとなり、身近な不便を自分たちの技術でスマートに解決した、最も身近なDXの実践例です。</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-wakuwakuGrid__column col-3">
+              <div class="p-wakuwakuCard">
+                <div class="p-wakuwakuCard__image"><img src="/images/culture/wakuwaku_mascot.png" alt="クリエイティブ活動" /></div>
+                <div class="p-wakuwakuCard__content">
+                  <h4 class="p-wakuwakuCard__title">クリエイティブ活動</h4>
+                  <p class="p-wakuwakuCard__description">マスコットキャラクターの企画・3Dプリンター造形からLINEスタンプ、SNS4コマ漫画連載まで。一人ひとりのアイデアを大切にしながら、それを形にする活動を通じて、社内外へ広く発信しています。</p>
+                </div>
+              </div>
+              <div class="p-wakuwakuCard">
+                <div class="p-wakuwakuCard__image"><img src="/images/culture/wakuwaku_ai.png" alt="生成AI活用基盤整備" /></div>
+                <div class="p-wakuwakuCard__content">
+                  <h4 class="p-wakuwakuCard__title">生成AI活用基盤整備</h4>
+                  <p class="p-wakuwakuCard__description">最新のAIコーディングエージェントを社内へ。活用基盤の整備から実践的な浸透施策まで、開発効率を極限まで高めるため、AIとエンジニアの新しい共生スタイルを模索しています。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-primaryTemplate__section">
+      <ClosingCard />
+    </section>
+
+    <div class="c-backToTopButtonContainer">
+      <a href="/"><button class="c-backToTopButton">TOPへ戻る</button></a>
+    </div>
+  </article>
+</BaseLayout>

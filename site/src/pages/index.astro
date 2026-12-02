@@ -1,0 +1,328 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const newsPosts = (await getCollection('news'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+const blogPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+---
+<BaseLayout title="クラウドセントリック株式会社" description="クラウド人材育成により日本のクラウド業界を元気にする" isHome>
+  <article>
+    <!-- キービジュアル -->
+    <div class="l-primaryTemplate__keyVisual is-top">
+      <div class="p-keyVisualTop">
+        <div class="p-keyVisualTop__bg" aria-hidden="true" id="KvSlider">
+          <div class="p-keyVisualTop__slides">
+            <div class="p-keyVisualTop__slide is-active">
+              <picture class="p-keyVisualTop__bgPicture">
+                <source media="(max-width: 768px)" srcset="/images/top/img_kv_sp1.png" />
+                <img class="p-keyVisualTop__bgImage" src="/images/top/img_kv_pc1.png" alt="" />
+              </picture>
+            </div>
+            <div class="p-keyVisualTop__slide">
+              <picture class="p-keyVisualTop__bgPicture">
+                <source media="(max-width: 768px)" srcset="/images/top/img_kv_sp2.png" />
+                <img class="p-keyVisualTop__bgImage" src="/images/top/img_kv_pc2.png" alt="" />
+              </picture>
+            </div>
+            <div class="p-keyVisualTop__slide">
+              <picture class="p-keyVisualTop__bgPicture">
+                <source media="(max-width: 768px)" srcset="/images/top/img_kv_sp3.png" />
+                <img class="p-keyVisualTop__bgImage" src="/images/top/img_kv_pc3.png" alt="" />
+              </picture>
+            </div>
+          </div>
+          <div class="p-keyVisualTop__bgGradient"></div>
+          <div class="p-keyVisualTop__bgOverlay"></div>
+        </div>
+        <div class="p-keyVisualTop__indicators" id="KvIndicators" aria-label="スライドインジケーター">
+          <button class="p-kvIndicator is-active" data-index="0" aria-label="スライド1"></button>
+          <button class="p-kvIndicator" data-index="1" aria-label="スライド2"></button>
+          <button class="p-kvIndicator" data-index="2" aria-label="スライド3"></button>
+        </div>
+        <div class="p-keyVisualTop__inner">
+          <div class="p-keyVisualTop__text">
+            <div class="p-keyVisualTop__mainCopyWrap">
+              <p class="p-keyVisualTop__mainCopy">Driven By Curiosity</p>
+            </div>
+            <div class="p-keyVisualTop__subCopyWrap">
+              <p class="p-keyVisualTop__subCopy">技術への「ワクワク」が、<br>日本のクラウドを熱くする</p>
+            </div>
+          </div>
+          <div class="p-keyVisualTop__description">
+            <p>先鋭的なエンジニアが次世代のエンジニアリングを楽しみ尽くす。</p>
+            <p>その純粋な探究心から生まれる熱量が、日本のクラウド業界を元気にする原動力になる。</p>
+          </div>
+          <a href="/recruit/">
+            <button class="p-keyVisualTop__button">
+              採用はこちらから
+              <span class="p-keyVisualTop__buttonIcon"><i class="uil uil-angle-right"></i></span>
+            </button>
+          </a>
+        </div>
+        <div class="p-keyVisualTop__blogBanner">
+          <div class="p-kvBlogBanner">
+            <div class="p-kvBlogBanner__icon">
+              <img src="/images/top/banner_icon.svg" alt="" />
+            </div>
+            <div class="p-kvBlogBanner__content">
+              <p class="p-kvBlogBanner__title">Tech Blog</p>
+              <p class="p-kvBlogBanner__desc">エンジニアそれぞれの「知りたい！」「試したい！」が詰まった技術ブログ</p>
+              <a href="/blog/">
+                <button class="p-kvBlogBanner__link">ブログをみる<i class="uil uil-angle-right"></i></button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    {newsPosts.length > 0 && (
+      <section class="l-primaryTemplate__section">
+        <div class="c-card">
+          <div class="l-topNewsLayout">
+            <div class="l-topNewsLayout__header js-fade fade-left">
+              <div class="l-topNewsLayout__titleArea">
+                <h2 class="c-sectionTitle is-large">NEWS</h2>
+              </div>
+              <a href="/news/">
+                <button class="l-topNewsLayout__moreBtn">
+                  <span>すべて見る</span>
+                  <i class="uil uil-angle-right l-topNewsLayout__moreIcon" aria-hidden="true"></i>
+                </button>
+              </a>
+            </div>
+            <div class="l-topNewsLayout__list">
+              <ul class="p-topNewsList js-stagger-container">
+                {newsPosts.map((post) => (
+                  <li class="p-topNewsList__item js-fade fade-up js-stagger-item">
+                    <a href={`/news/${post.data.id}/`}>
+                      <div class="p-topNewsItem">
+                        <span class="p-topNewsItem__date">{post.data.pubDate.toLocaleDateString('ja-JP').replace(/\//g, '/')}</span>
+                        <p class="p-topNewsItem__title">{post.data.title}</p>
+                        <i class="uil uil-angle-right p-topNewsItem__arrow" aria-hidden="true"></i>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Tech Blog -->
+    {blogPosts.length > 0 && (
+      <section class="l-primaryTemplate__section p-techBlogSection">
+        <div class="p-techBlogSection__bg" aria-hidden="true">
+          <div class="p-techBlogSection__bgOverlay"></div>
+        </div>
+        <div class="p-techBlogSection__container">
+          <header class="p-techBlogSection__header js-fade fade-right">
+            <h2 class="c-sectionTitle is-large is-light">Tech Blog</h2>
+          </header>
+          <div class="p-techBlogSection__grid js-stagger-container">
+            <div class="p-techBlogSection__introCard js-fade fade-up js-stagger-item">
+              <div class="p-kvBlogIntro">
+                <h3 class="p-kvBlogIntro__heading">「知」の連鎖を、自ら楽しみ、加速させる。</h3>
+                <p class="p-kvBlogIntro__text">
+                  私たちにとってアウトプットは「エンジニアとしての本能」です。AWSの最新サービス検証から生成AIの実践投入まで、現場で出会った新しい発見やワクワクを、誰かに伝えたい。そんな純粋な好奇心が、このブログを支えています。技術を愛する仲間と高め合い、個人のブランドが輝くことで、クラウド業界全体をポジティブに変えていく。私たちは、発信し続けることを何よりも大切にしています。
+                </p>
+                <a href="/blog/">
+                  <button class="p-kvBlogIntro__btn"><span>ブログ一覧へ</span><i class="uil uil-angle-right p-kvBlogIntro__btnIcon" aria-hidden="true"></i></button>
+                </a>
+              </div>
+            </div>
+            {blogPosts.map((post) => (
+              <div class="p-techBlogSection__card js-fade fade-up js-stagger-item">
+                <a href={`/blog/${post.data.id}/`}>
+                  <div class="c-blogCard">
+                    <div class="c-blogCard__image">
+                      <img src={post.data.coverImage ?? '/images/common/no_image.png'} alt={post.data.title} />
+                    </div>
+                    <div class="c-blogCard__body">
+                      <div class="c-blogCard__info">
+                        <time class="c-blogCard__date">{post.data.pubDate.toLocaleDateString('ja-JP')}</time>
+                      </div>
+                      <h3 class="c-blogCard__title">{post.data.title}</h3>
+                      <div class="c-blogCard__description">{post.data.excerpt}</div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- About -->
+    <section class="l-primaryTemplate__section" id="about">
+      <div class="c-card">
+        <div class="l-topAboutLayout">
+          <div class="l-topAboutLayout__image">
+            <img src="/images/top/img_about.png" alt="CloudCentricイメージ図" />
+          </div>
+          <div class="l-topAboutLayout__content">
+            <div class="l-topAboutLayout__title js-fade fade-left">
+              <h2 class="c-sectionTitle">CloudCentricとは？</h2>
+            </div>
+            <div class="l-topAboutLayout__description js-fade fade-right">
+              クラウドインテグレーションを生業とする当社には、自ら徹底して技術を高めていこうとするプロフェッショナル人材が集まっています。ハイレベルな技術者が集い、互いに技術共有しながら組織としてエンタープライズな仕事で高みを目指せる環境があります。社名にはクラウド技術革新の中心的な存在でありたいという願いが込められており、一人ひとりの技術者が技術革新に挑むことで、クラウド領域におけるセントリックな存在として世の中のDXを体現していきます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="l-primaryTemplate__section p-missionSection" id="mission">
+      <div class="p-missionSection__container js-fade fade-left">
+        <div class="p-missionSection__content">
+          <div class="p-missionSection__header">
+            <h2 class="c-sectionTitle is-large">Mission</h2>
+          </div>
+          <p class="p-missionSection__lead">クラウド人材育成により日本のクラウド業界を元気にする</p>
+          <p class="p-missionSection__text">
+            エンジニアが一番評価され、成長に「ワクワク」できる場所へ。私たちは三菱電機グループ内に先鋭的なエンジニア集団を形成し、個の成長と技術革新のサイクルを回し続けます。クラウド人材を輩出する「中心（セントリック）」として、日本のITの未来を力強く牽引していくことが私たちの使命です。
+          </p>
+        </div>
+        <div class="p-missionSection__imageWrapper">
+          <img src="/images/top/img_mission.png" alt="笑顔で集まるエンジニアのグループ写真" class="p-missionSection__image" width="516" height="454" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="l-primaryTemplate__section p-valuesSection" id="values" aria-labelledby="values-heading">
+      <div class="p-valuesSection__decorBgText" aria-hidden="true">OUR VALUES</div>
+      <div class="p-valuesSection__container">
+        <header class="p-valuesSection__header js-fade fade-right">
+          <div class="p-valuesSection__titleWrap">
+            <h2 id="values-heading" class="c-sectionTitle is-large">Values</h2>
+          </div>
+          <p class="p-valuesSection__titleJa">私たちの想い</p>
+        </header>
+        <div class="p-valuesSection__contentGrid">
+          <div class="p-valuesSection__visualArea js-fade fade-left">
+            <div class="p-valuesSection__shadowBg" aria-hidden="true"></div>
+            <div class="p-valuesSection__colorBg" aria-hidden="true"></div>
+            <div class="p-valuesSection__imageCard">
+              <img src="/images/top/img_values.png" alt="多様な人々がカラフルなクラウドオブジェクトに囲まれてワクワクと語り合う様子" class="p-valuesSection__image" loading="lazy" />
+            </div>
+          </div>
+          <div class="p-valuesSection__textArea js-fade fade-right">
+            <div class="p-valuesSection__catchphrase">
+              <h3 class="p-valuesSection__catchJa">クラウドで「ワクワク」を。</h3>
+              <p class="p-valuesSection__catchEn">Bring excitement with the Cloud.</p>
+            </div>
+            <p class="p-valuesSection__lead">私たちクラウドエンジニアは、</p>
+            <ol class="p-valuesSection__list">
+              <li class="p-valuesSection__listItem"><span class="p-valuesSection__listNum" aria-hidden="true">01</span><span class="p-valuesSection__listText">新しい技術との出会いに「ワクワク」し、</span></li>
+              <li class="p-valuesSection__listItem"><span class="p-valuesSection__listNum" aria-hidden="true">02</span><span class="p-valuesSection__listText">とことん技術を追求することに「ワクワク」し、</span></li>
+              <li class="p-valuesSection__listItem"><span class="p-valuesSection__listNum" aria-hidden="true">03</span><span class="p-valuesSection__listText">エンジニア同士のコミュニケーションに「ワクワク」し、</span></li>
+              <li class="p-valuesSection__listItem"><span class="p-valuesSection__listNum" aria-hidden="true">04</span><span class="p-valuesSection__listText">世の中に情報を発信することに「ワクワク」し、</span></li>
+              <li class="p-valuesSection__listItem"><span class="p-valuesSection__listNum" aria-hidden="true">05</span><span class="p-valuesSection__listText">技術をビジネスで活用することに「ワクワク」します。</span></li>
+            </ol>
+            <div class="p-valuesSection__summaryCard">
+              <p class="p-valuesSection__summaryText">こうした<strong class="p-valuesSection__highlight">ワクワク</strong>の積み重ねにより、ビジネスを変革し、クラウド業界全体を「ワクワク」させます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data -->
+    <section class="l-primaryTemplate__section p-dataSection" id="data" aria-labelledby="data-title">
+      <div class="p-dataSection__container">
+        <header class="p-dataSection__header js-fade fade-left">
+          <div class="p-dataSection__titleWrap">
+            <h2 id="data-title" class="c-sectionTitle is-large">Data</h2>
+          </div>
+          <p class="p-dataSection__titleJa">データでみるクラウドセントリック</p>
+        </header>
+        <div class="p-dataSection__cards js-stagger-container">
+          <article class="p-dataStatsCard js-fade fade-up js-stagger-item">
+            <div class="p-dataStatsCard__info">
+              <h3 class="p-dataStatsCard__title">AWS資格12冠取得者比率</h3>
+              <div class="p-dataStatsCard__value">
+                <span class="p-dataStatsCard__number">56</span>
+                <span class="p-dataStatsCard__unit">％</span>
+              </div>
+              <p class="p-dataStatsCard__note">※PoCダミー値</p>
+            </div>
+            <div class="p-dataStatsCard__visual">
+              <img src="/images/top/chart_donut.svg" alt="全冠資格保有率を示す円グラフのイラスト" width="156" height="156" loading="lazy" />
+            </div>
+          </article>
+          <article class="p-dataStatsCard js-fade fade-up js-stagger-item">
+            <div class="p-dataStatsCard__info">
+              <h3 class="p-dataStatsCard__title">AWS資格保有数</h3>
+              <div class="p-dataStatsCard__value">
+                <span class="p-dataStatsCard__number">391</span>
+                <span class="p-dataStatsCard__unit">突破</span>
+              </div>
+              <p class="p-dataStatsCard__note">※PoCダミー値</p>
+            </div>
+            <div class="p-dataStatsCard__visual">
+              <img src="/images/top/chart_bar.svg" alt="資格保有数の推移を示す棒・折れ線グラフのイラスト" width="148" height="154" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Office Gallery -->
+    <div class="p-officeGallerySection" id="office-gallery" aria-label="オフィス環境・コワーキングスペース">
+      <div class="p-officeGallerySection__inner js-fade fade-right">
+        <picture class="p-officeGallerySection__picture">
+          <img src="/images/top/img_office.png" alt="オフィス環境・コワーキングスペースの写真" loading="lazy" decoding="async" class="p-officeGallerySection__image" />
+        </picture>
+      </div>
+    </div>
+
+    <!-- Top Navigation Cards -->
+    <nav class="p-topNavigationSection" aria-label="主要コンテンツメニュー">
+      <ul class="p-topNavigationSection__list js-stagger-container">
+        <li class="p-topNavigationSection__item">
+          <a href="/works/" class="p-topNavigationCardLink js-fade fade-up js-stagger-item">
+            <div class="p-topNavigationCard">
+              <div class="p-topNavigationCard__iconWrapper" aria-hidden="true">
+                <img src="/images/top/icon_business.svg" alt="" class="p-topNavigationCard__icon">
+              </div>
+              <span class="p-topNavigationCard__title">事業内容</span>
+              <i class="uil uil-angle-right p-topNavigationCard__arrow" aria-hidden="true"></i>
+            </div>
+          </a>
+        </li>
+        <li class="p-topNavigationSection__item">
+          <a href="/culture/" class="p-topNavigationCardLink js-fade fade-up js-stagger-item">
+            <div class="p-topNavigationCard">
+              <div class="p-topNavigationCard__iconWrapper" aria-hidden="true">
+                <img src="/images/top/icon_culture.svg" alt="" class="p-topNavigationCard__icon">
+              </div>
+              <span class="p-topNavigationCard__title">カルチャー</span>
+              <i class="uil uil-angle-right p-topNavigationCard__arrow" aria-hidden="true"></i>
+            </div>
+          </a>
+        </li>
+        <li class="p-topNavigationSection__item">
+          <a href="/recruit/" class="p-topNavigationCardLink js-fade fade-up js-stagger-item">
+            <div class="p-topNavigationCard">
+              <div class="p-topNavigationCard__iconWrapper" aria-hidden="true">
+                <img src="/images/top/icon_rocket.svg" alt="" class="p-topNavigationCard__icon">
+              </div>
+              <span class="p-topNavigationCard__title">採用情報</span>
+              <i class="uil uil-angle-right p-topNavigationCard__arrow" aria-hidden="true"></i>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>

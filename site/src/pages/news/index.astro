@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('news')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+<BaseLayout title="新着情報 | クラウドセントリック株式会社" description="新着情報一覧（PoC）">
+  <h1>新着情報</h1>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <a href={`/news/${post.data.id}/`}>
+          <p class="post-list__date">{post.data.pubDate.toLocaleDateString('ja-JP')}</p>
+          <p class="post-list__title">{post.data.title}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .post-list { list-style: none; padding: 0; }
+  .post-list li { border-bottom: 1px solid #e3e6e8; padding: 16px 0; }
+  .post-list a { text-decoration: none; color: inherit; display: block; }
+  .post-list__date { color: #6b7280; font-size: 12.5px; margin: 0 0 4px; }
+  .post-list__title { font-weight: bold; margin: 0; }
+</style>

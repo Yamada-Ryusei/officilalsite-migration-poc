@@ -1,0 +1,25 @@
+# 壁打ち時の資料・一時ファイル(プロジェクト本体ではない)
+_downloads/
+_refs/
+_wxr-export/
+architecture.html
+aws-architecture.html
+assets/
+
+# Node.js / Astro
+site/node_modules/
+site/dist/
+site/.astro/
+npm-debug.log*
+
+# Terraform(状態ファイルはインフラの詳細情報を含むため除外)
+infra/.terraform/
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
+infra/*.tfplan
+
+# OS
+.DS_Store
+
+# Claude Code内部管理用ファイル
+.claude/

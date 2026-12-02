@@ -1,0 +1,36 @@
+---
+interface Item {
+  slug: string;
+  image: string;
+  title: string;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+<section class="l-primaryTemplate__section">
+  <div class="l-interviewOtherLayout js-fade fade-up">
+    <div class="p-interviewOtherTitleContainer">
+      <h2 class="c-sectionTitle">他のインタビューもみる</h2>
+    </div>
+    <div class="p-interviewOtherCards">
+      {items.map((item) => (
+        <a href={`/culture/${item.slug}/`} class="p-interviewOtherCardLink">
+          <div class="p-interviewOtherCard">
+            <div class="p-interviewOtherCard__image">
+              <img src={item.image} alt="" />
+            </div>
+            <div class="p-interviewOtherCard__content">
+              <h3 class="p-interviewOtherCard__title">{item.title}</h3>
+              <div class="p-interviewOtherCard__button">
+                <span class="p-interviewOtherCard__buttonLabel">インタビューを読む</span>
+                <span class="p-interviewOtherCard__buttonIcon"><i class="uil uil-angle-right"></i></span>
+              </div>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

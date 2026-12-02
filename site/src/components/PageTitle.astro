@@ -1,0 +1,11 @@
+---
+interface Props {
+  caption: string;
+  title: string;
+}
+const { caption, title } = Astro.props;
+---
+<h1 class={`c-pageTitle is-${caption.toLowerCase()}`}>
+  <div class="c-pageTitle__caption">{caption}</div>
+  <div class="c-pageTitle__label">{title}</div>
+</h1>

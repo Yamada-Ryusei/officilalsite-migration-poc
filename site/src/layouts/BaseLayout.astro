@@ -1,0 +1,133 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  isHome?: boolean;
+}
+const { title, description = "クラウドセントリック株式会社 公式サイト（PoC）", ogImage, isHome = false } = Astro.props;
+const LogoTag = isHome ? 'h1' : 'div';
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/website#">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=no" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- アイコンフォント（テーマ本来の読み込み元） -->
+  <link rel="stylesheet" href="//unicons.iconscout.com/release/v4.0.0/css/line.css" />
+  <!-- テーマ本来のCSSをそのまま読み込み（C3-contentsのstyle.cssを移植） -->
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+<body>
+  <div class="l-primaryTemplate" id="Wrapper">
+    <div class="l-primaryTemplate__header">
+      <header class="l-primaryHeader">
+        <div class="l-primaryHeader__inner">
+          <LogoTag class="l-primaryHeader__logo">
+            <a href="/">
+              <img src="/images/common/logo.svg" alt="クラウドセントリック株式会社" />
+            </a>
+          </LogoTag>
+          <nav class="l-primaryHeader__menu">
+            <ul class="c-headerMenu">
+              <li class="c-headerMenu__item"><a href="/news/">新着情報</a></li>
+              <li class="c-headerMenu__item"><a href="/blog/">ブログ</a></li>
+              <li class="c-headerMenu__item"><a href="/works/">事業内容</a></li>
+              <li class="c-headerMenu__item"><a href="/culture/">カルチャー</a></li>
+              <li class="c-headerMenu__item"><a href="/company/">会社概要</a></li>
+              <li class="c-headerMenu__item"><a href="/recruit/">採用情報</a></li>
+            </ul>
+          </nav>
+          <button class="l-primaryHeader__toggle" id="DrawerButton">
+            <i class="uil uil-bars"></i>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <main class="l-primaryTemplate__body">
+      <slot />
+    </main>
+
+    <div class="l-primaryTemplate__footer">
+      <footer class="l-primaryFooter">
+        <div class="l-primaryFooter__body">
+          <div class="l-primaryFooter__content">
+            <div class="l-primaryFooter__logo">
+              <a href="/">
+                <img src="/images/common/logo_nocaption.svg" alt="クラウドセントリック株式会社" />
+              </a>
+            </div>
+            <div class="l-primaryFooter__description">
+              クラウドセントリック株式会社<br />
+              東京都港区虎ノ門1-10-5 WeWork KDX虎ノ門1丁目内
+            </div>
+          </div>
+          <nav class="l-primaryFooter__menu">
+            <ul class="c-footerMenu">
+              <li class="c-footerMenu__item"><a href="/news/">新着情報</a></li>
+              <li class="c-footerMenu__item"><a href="/blog/">ブログ</a></li>
+              <li class="c-footerMenu__item"><a href="/works/">事業内容</a></li>
+              <li class="c-footerMenu__item"><a href="/culture/">カルチャー</a></li>
+              <li class="c-footerMenu__item"><a href="/company/">会社概要</a></li>
+              <li class="c-footerMenu__item"><a href="/recruit/">採用情報</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="l-primaryFooter__copyright">
+          &copy; Cloud Centric Corporation
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ドロワーメニュー（テーマ本来の inc/drawer.php） -->
+  <div class="c-drawer" id="Drawer">
+    <div class="c-drawer__body">
+      <div class="c-drawer__close" id="CloseButton">
+        <i class="uil uil-times"></i>
+      </div>
+      <div class="c-drawer__title">MENU</div>
+      <nav class="c-drawer__menu">
+        <ul class="c-drawerMenu" id="DrawerMenu">
+          <li class="c-drawerMenu__item"><a href="/news/">新着情報</a></li>
+          <li class="c-drawerMenu__item"><a href="/blog/">ブログ</a></li>
+          <li class="c-drawerMenu__item"><a href="/works/">事業内容</a></li>
+          <li class="c-drawerMenu__item"><a href="/culture/">カルチャー</a></li>
+          <li class="c-drawerMenu__item"><a href="/company/">会社概要</a></li>
+          <li class="c-drawerMenu__item"><a href="/recruit/">採用情報</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="poc-watermark">PoC検証環境・非公開</div>
+
+  <!-- テーマ本来のJS読み込み（inc/js.php） -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script type="text/javascript" src="/js/vendor/velocity.min.js"></script>
+  <script type="text/javascript" src="/js/main.js"></script>
+
+  <style>
+    /* PoCであることを示す透過ウォーターマークのみ独自追加 */
+    .poc-watermark {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(214, 69, 69, 0.9);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 9999;
+      font-family: sans-serif;
+    }
+  </style>
+</body>
+</html>
